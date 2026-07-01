@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  UK Casino Ranks 7 — "Neon Vault" theme
+  Deep charcoal-green base, electric neon-green primary, lime + cyan accents.
+*/
+
+:root {
+  --radius: 0.625rem;
+
+  --background: oklch(0.17 0.015 165);
+  --foreground: oklch(0.95 0.01 150);
+
+  --card: oklch(0.21 0.018 165);
+  --card-foreground: oklch(0.95 0.01 150);
+
+  --popover: oklch(0.21 0.018 165);
+  --popover-foreground: oklch(0.95 0.01 150);
+
+  --primary: oklch(0.86 0.24 148);
+  --primary-foreground: oklch(0.18 0.05 160);
+
+  --secondary: oklch(0.78 0.19 130);
+  --secondary-foreground: oklch(0.18 0.05 160);
+
+  --muted: oklch(0.26 0.02 165);
+  --muted-foreground: oklch(0.68 0.03 160);
+
+  --accent: oklch(0.82 0.16 195);
+  --accent-foreground: oklch(0.18 0.05 195);
+
+  --destructive: oklch(0.62 0.22 25);
+
+  --border: oklch(0.3 0.02 165);
+  --input: oklch(0.28 0.02 165);
+  --ring: oklch(0.86 0.24 148);
+
+  --neon: oklch(0.86 0.24 148);
+  --lime: oklch(0.78 0.19 130);
+  --cyan: oklch(0.82 0.16 195);
+
+  --sidebar: oklch(0.14 0.015 165);
+  --sidebar-foreground: oklch(0.95 0.01 150);
+  --sidebar-muted: oklch(0.6 0.03 160);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-neon: var(--neon);
+  --color-lime: var(--lime);
+  --color-cyan: var(--cyan);
+  --color-emerald: var(--primary);
+  --color-copper: var(--secondary);
+  --color-violet: var(--accent);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+
+  --font-sans: var(--font-dm);
+  --font-display: var(--font-instrument);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: oklch(0.86 0.24 148 / 0.3);
+    color: oklch(0.98 0.01 150);
+  }
+}
+
+@layer components {
+  .input-base {
+    @apply w-full rounded-lg border border-input bg-background/60 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/25;
+  }
+
+  .surface {
+    @apply rounded-xl border border-border/70 bg-card/70 backdrop-blur-sm;
+  }
+
+  .panel-left {
+    @apply rounded-xl border border-border/70 border-l-2 border-l-primary bg-card/70 backdrop-blur-sm transition-all;
+  }
+  .panel-left:hover {
+    border-color: oklch(0.86 0.24 148 / 0.45);
+    box-shadow: 0 0 0 1px oklch(0.86 0.24 148 / 0.15), 0 18px 40px -24px oklch(0.86 0.24 148 / 0.35);
+  }
+
+  .panel-copper {
+    @apply rounded-xl border border-border/70 border-l-2 border-l-secondary bg-card/70 backdrop-blur-sm transition-all;
+  }
+  .panel-copper:hover {
+    border-color: oklch(0.78 0.19 130 / 0.45);
+    box-shadow: 0 0 0 1px oklch(0.78 0.19 130 / 0.15), 0 18px 40px -24px oklch(0.78 0.19 130 / 0.35);
+  }
+
+  .panel-violet {
+    @apply rounded-xl border border-border/70 border-l-2 border-l-accent bg-card/70 backdrop-blur-sm transition-all;
+  }
+  .panel-violet:hover {
+    border-color: oklch(0.82 0.16 195 / 0.45);
+    box-shadow: 0 0 0 1px oklch(0.82 0.16 195 / 0.15), 0 18px 40px -24px oklch(0.82 0.16 195 / 0.35);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .neon-text {
+    color: oklch(0.86 0.24 148);
+    text-shadow: 0 0 24px oklch(0.86 0.24 148 / 0.45);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 0 1px oklch(0.86 0.24 148 / 0.35), 0 0 28px -6px oklch(0.86 0.24 148 / 0.55);
+  }
+
+  .aurora {
+    background:
+      radial-gradient(ellipse 70% 55% at 85% 0%, oklch(0.86 0.24 148 / 0.16), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 0% 100%, oklch(0.82 0.16 195 / 0.12), transparent 55%),
+      radial-gradient(ellipse 45% 40% at 40% 30%, oklch(0.78 0.19 130 / 0.08), transparent 60%);
+  }
+
+  .ledger-stripes {
+    background-image: repeating-linear-gradient(
+      -12deg,
+      oklch(0.86 0.24 148 / 0.05),
+      oklch(0.86 0.24 148 / 0.05) 1px,
+      transparent 1px,
+      transparent 13px
+    );
+  }
+
+  .score-badge {
+    @apply inline-flex size-12 items-center justify-center rounded-full border-2 border-primary bg-primary/10 font-display text-lg font-semibold text-primary;
+    box-shadow: 0 0 18px -4px oklch(0.86 0.24 148 / 0.5);
+  }
+
+  .grid-fade {
+    background-image:
+      linear-gradient(to right, oklch(0.3 0.02 165 / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.3 0.02 165 / 0.35) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black, transparent 75%);
+  }
+}
